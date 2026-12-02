@@ -61,7 +61,8 @@
     var edge = Math.floor(rand() * 4), x, y;
     if (edge === 0) { x = rr(0, W); y = -16; } else if (edge === 1) { x = W + 16; y = rr(0, H); }
     else if (edge === 2) { x = rr(0, W); y = H + 16; } else { x = -16; y = rr(0, H); }
-    shards.push({ x: x, y: y, r: rr(10, 17), rot: rr(0, 6.28), vr: rr(-2, 2), speed: rr(52, 84) + wave * 7 });
+    var pace = Math.min(118, rr(46, 76) + Math.max(0, wave - 1) * 8);
+    shards.push({ x: x, y: y, r: rr(10, 17), rot: rr(0, 6.28), vr: rr(-2, 2), speed: pace });
   }
   function startWave(n) {
     wave = n; waveOrbs = 0; waveGoal = 5 + n;
@@ -188,7 +189,8 @@
         else spawnShard();
       }
     }
-    if (shards.length < 2 + wave && rand() < dt * 0.5) spawnShard();
+    var pressure = Math.min(0.85, 0.32 + wave * 0.06);
+    if (shards.length < 2 + wave && rand() < dt * pressure) spawnShard();
   }
 
   // --- drawing ---
